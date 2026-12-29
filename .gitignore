@@ -1,0 +1,13 @@
+.venv/
+.ruff_cache/
+__pycache__/
+*.dem
+*.part
+data/
+web/mirage.png
+web/match.js
+web/match-*.js
+*.log
+test-output/
+tmp/
+output/

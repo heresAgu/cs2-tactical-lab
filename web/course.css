@@ -1,0 +1,716 @@
+@media screen {
+  #match {
+    min-width: 185px;
+    max-width: 244px;
+  }
+  #recording {
+    font:
+      700 16px "Segoe UI",
+      sans-serif;
+    padding: 2px 18px 2px 0;
+    max-width: 100%;
+    background: transparent;
+    border: 0;
+  }
+  #recording option {
+    background: #1b242e;
+  }
+  #match small {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  #match em {
+    font-size: 14px;
+  }
+  #rounds {
+    min-width: 0;
+    overflow-x: auto;
+    justify-content: safe center;
+    scrollbar-width: thin;
+    scrollbar-color: #526476 transparent;
+  }
+  #rounds button {
+    min-width: 24px;
+  }
+  #openings,
+  #library {
+    padding: 18px clamp(14px, 2vw, 40px) 36px;
+    max-width: 1760px;
+    margin: auto;
+  }
+  .courseTop,
+  .courseFilters,
+  .courseBar,
+  .coursePlayer,
+  .actor,
+  .actorLine,
+  .tools,
+  .routeTitle,
+  .routeCard .sampleKit,
+  .sampleKit > span,
+  .starting,
+  .families,
+  .places,
+  .editions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .courseTop {
+    margin-bottom: 15px;
+  }
+  .courseTop h1 {
+    font-size: 24px;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .courseTop > span,
+  .courseBar > span,
+  .proof,
+  .roleHead span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .courseTop :is(.segments, .chip) {
+    margin-left: auto;
+  }
+  .courseTop .segments button {
+    font-size: 15px;
+    padding: 7px 15px;
+  }
+  .courseFilters {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .courseFilters select,
+  .courseFilters > .segments button {
+    font-size: 14px;
+  }
+  #oArea {
+    color: var(--lime);
+    font-weight: 600;
+  }
+  .places,
+  .families {
+    gap: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .places button,
+  .families button {
+    font-size: 15px;
+    flex: none;
+    color: var(--muted);
+    padding: 12px 2px;
+    border-bottom: 2px solid transparent;
+  }
+  .places .on,
+  .families .on {
+    color: var(--lime);
+    border-bottom-color: currentColor;
+    font-weight: 700;
+  }
+  .families span {
+    font: 13px var(--mono);
+    opacity: 0.8;
+    margin-left: 5px;
+  }
+  .editions {
+    margin-bottom: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .editions button {
+    display: block;
+    text-align: left;
+    white-space: normal;
+    padding: 10px 16px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: #14191f;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .editions button.on {
+    color: var(--lime);
+    background: #1a241a;
+    border-color: #719642;
+  }
+  .editions small {
+    display: block;
+    color: #afbfd1;
+    font:
+      13px "Segoe UI",
+      "Microsoft YaHei",
+      sans-serif;
+    margin-bottom: 3px;
+  }
+  .courseGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.62fr) minmax(455px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .courseMap {
+    position: sticky;
+    top: 10px;
+    min-width: 0;
+  }
+  .courseBar {
+    padding: 10px 16px;
+    justify-content: space-between;
+    min-height: 50px;
+  }
+  .courseBar strong {
+    font-size: 16px;
+  }
+  .courseBar .segments button {
+    font-size: 14px;
+  }
+  .scene {
+    height: clamp(305px, calc(100dvh - 410px), 790px);
+    position: relative;
+    background: radial-gradient(ellipse at center, #1e2932, #0e141a 80%);
+    border-block: 1px solid var(--line);
+  }
+  #study .scene {
+    height: clamp(290px, calc(100dvh - 450px), 760px);
+  }
+  .scene canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .switches {
+    font-size: 14px;
+    justify-content: start;
+    gap: 25px;
+  }
+  .switches label {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    cursor: pointer;
+  }
+  .switches span {
+    margin-left: auto;
+  }
+  .courseGrid input {
+    accent-color: var(--lime);
+    cursor: pointer;
+  }
+  .coursePlayer {
+    padding: 10px 15px;
+    gap: 12px;
+    background: #10151b;
+    border-top: 1px solid var(--line);
+  }
+  .coursePlayer input {
+    min-width: 45px;
+    flex: 1;
+  }
+  .coursePlayer b {
+    font: 700 14px var(--mono);
+    min-width: 64px;
+  }
+  .coursePlayer button.primary {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    flex: none;
+  }
+  .coursePlayer .chip,
+  .tools .chip,
+  .stops button {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .courseSide {
+    min-width: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .summaryBox {
+    padding: 14px 17px;
+    background: linear-gradient(110deg, #202d25, #161d22);
+    border-left: 3px solid var(--lime);
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .summaryBox :is(h2, strong) {
+    font-size: 18px;
+    margin: 0;
+    font-weight: 700;
+  }
+  .summaryBox p {
+    font-size: 14px;
+    color: #b6c6d5;
+    margin: 4px 0;
+    line-height: 1.6;
+  }
+  .summaryBox b {
+    color: var(--lime);
+  }
+  .routeCard {
+    padding: 12px 16px;
+    display: grid;
+    gap: 7px;
+  }
+  .routeTitle {
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--mark);
+  }
+  .routeTitle i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .routeCard .split > b {
+    font: 600 14px var(--mono);
+    color: var(--mark);
+  }
+  .meter {
+    background: #293440;
+    height: 3px;
+  }
+  .meter i {
+    display: block;
+    background: var(--mark);
+    height: 100%;
+  }
+  .sampleMove {
+    font-size: 13px;
+    color: #aebed2;
+  }
+  .gameLine small {
+    color: #9eb2c7;
+    background: #212934;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .routeCard .metrics,
+  .gameLine,
+  .where {
+    font-size: 14px;
+  }
+  .routeCard .metrics {
+    color: #c2cedc;
+  }
+  .gameLine {
+    font-weight: 650;
+  }
+  .where {
+    color: var(--mark);
+    font-weight: 600;
+  }
+  .sampleKit > span,
+  .starting {
+    font:
+      600 12px "Segoe UI",
+      sans-serif;
+    gap: 5px;
+    color: #c0cdd9;
+  }
+  .sampleKit > span svg,
+  .starting svg {
+    width: calc(var(--ratio) * 16px);
+    height: 16px;
+  }
+  .routeCard .sampleKit,
+  .tools {
+    gap: 5px;
+  }
+  .routeCard .sampleKit > span:first-child {
+    margin-right: 8px;
+  }
+  .routeCard.dim {
+    opacity: 0.56;
+  }
+  .routeCard.dim:hover {
+    opacity: 1;
+  }
+  .moreRoutes {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .actors {
+    display: grid;
+    gap: 8px;
+  }
+  .actor {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    white-space: normal;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 13px;
+  }
+  .actor:hover,
+  .actor.on {
+    border-color: #8dad62;
+    background: #1b251f;
+  }
+  .actor > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .actorLine {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .actorLine strong {
+    font:
+      700 16px "Segoe UI",
+      sans-serif;
+  }
+  .actorLine time {
+    margin-left: auto;
+    color: var(--lime);
+    font: 600 13px var(--mono);
+  }
+  .actor p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-top: 6px;
+    color: #c2d1de;
+  }
+  .roleHead h3 {
+    font-size: 17px;
+  }
+  .proof {
+    line-height: 1.5;
+    font-size: 13px;
+  }
+  .stops {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .stops button:last-child {
+    margin-left: auto;
+  }
+  #archiveMatch {
+    margin-bottom: 14px;
+  }
+  #lesson .noPair {
+    grid-column: 1/-1;
+  }
+}
+@media screen and (max-width: 1230px) {
+  .courseGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 42%);
+    gap: 10px;
+  }
+  .courseBar {
+    padding: 8px;
+    gap: 5px;
+  }
+  .actor {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .actorLine {
+    gap: 5px;
+  }
+  .actorLine .utilTag {
+    font-size: 11px;
+  }
+  .coursePlayer {
+    gap: 7px;
+  }
+  .courseFilters {
+    gap: 6px;
+  }
+  #matchBar {
+    gap: 9px;
+  }
+  #rounds {
+    gap: 3px;
+  }
+  .courseFilters .segments button {
+    padding-inline: 8px;
+  }
+  .routeCard {
+    gap: 5px;
+    padding: 10px 12px;
+  }
+}
+@media screen and (max-width: 940px) {
+  .courseGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .courseMap {
+    position: static;
+  }
+  .scene,
+  #study .scene {
+    height: min(78vw, 490px);
+  }
+  .courseFilters .ecoChoices {
+    order: 5;
+  }
+  .courseTop {
+    flex-wrap: wrap;
+  }
+  .courseTop > span {
+    order: 4;
+    flex-basis: 100%;
+    font-size: 13px;
+  }
+}
+@media screen and (max-width: 720px) {
+  #match {
+    min-width: 0;
+    max-width: 45%;
+  }
+  #recording {
+    font-size: 13px;
+  }
+  #match small {
+    display: block;
+    font-size: 10px;
+  }
+  #match em {
+    margin: 0 4px;
+    font-size: 11px;
+  }
+  #openings,
+  #library {
+    padding: 13px 10px 28px;
+  }
+  .courseTop {
+    gap: 6px;
+  }
+  .courseTop h1 {
+    font-size: 20px;
+  }
+  .courseTop .segments button,
+  .courseBar .segments button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .courseTop .segments {
+    flex: none;
+  }
+  .courseFilters select,
+  .courseFilters > .segments button {
+    padding: 6px;
+    font-size: 13px;
+    min-width: 0;
+  }
+  .courseFilters .ecoChoices {
+    width: 100%;
+    justify-content: space-around;
+  }
+  .families,
+  .places {
+    gap: 14px;
+  }
+  .places button,
+  .families button {
+    font-size: 14px;
+  }
+  .courseBar strong,
+  .actor p {
+    font-size: 14px;
+  }
+  .summaryBox {
+    padding: 10px;
+  }
+  .tools .chip,
+  .coursePlayer .chip,
+  .stops button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .coursePlayer {
+    padding: 8px;
+    gap: 6px;
+  }
+  .coursePlayer b {
+    font-size: 12px;
+    min-width: 48px;
+  }
+  .switches span {
+    display: none;
+  }
+  .actorLine time {
+    margin: 0;
+  }
+  .editions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  .editions button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .editions small {
+    font-size: 12px;
+  }
+  .routeCard .metrics,
+  .gameLine,
+  .where,
+  .proof {
+    font-size: 13px;
+  }
+  .routeCard .split {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+@media screen {
+  .courseTools,
+  .fixtureList section > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .courseTools[hidden] {
+    display: none;
+  }
+  .courseTools,
+  #openings .courseTop [data-field] {
+    margin-left: auto;
+  }
+  #openings .courseTop [data-about],
+  .courseTools .chip {
+    margin-left: 0;
+  }
+  .rank {
+    font: 650 13px var(--mono);
+    color: var(--lime);
+  }
+  .quality {
+    font-weight: 600;
+    border-color: #476044;
+    color: var(--lime);
+  }
+  .splitModes {
+    flex-wrap: wrap;
+    margin: 7px 0 4px;
+  }
+  .splitModes button {
+    font-size: 14px;
+    padding: 5px 10px;
+  }
+  .sampleKit small {
+    font-size: 13px;
+    color: #b6c6d5;
+  }
+  .fixtureList section {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .fixtureList section > div {
+    justify-content: space-between;
+    line-height: 1.65;
+  }
+  .fixtureList small {
+    color: #b6c6d5;
+    font-size: 14px;
+  }
+  .fixtureList section > div + div {
+    margin-top: 4px;
+  }
+  .fixtureList a,
+  .proof a {
+    color: var(--blue, #88cddd);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .fixtureList a {
+    font-size: 14px;
+  }
+  .editions button {
+    padding: 8px 12px;
+  }
+}
+@media screen and (max-width: 720px) {
+  .splitModes button {
+    font-size: 13px;
+    padding: 5px 7px;
+  }
+  .sampleKit {
+    flex-wrap: wrap;
+  }
+  .courseTools .quality {
+    font-size: 13px;
+    padding: 5px;
+  }
+}
+
+@media screen {
+  .holdClock {
+    white-space: nowrap;
+    font-size: 14px;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .editions .landmark {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: #aebfd1;
+    margin-top: 4px;
+  }
+  .editions .on .landmark {
+    color: #daedbc;
+  }
+  .editions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 4px;
+  }
+  .editions button {
+    flex-shrink: 0;
+  }
+  #study .courseBar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 48px;
+  }
+}
+@media screen and (max-width: 720px) {
+  .holdClock {
+    font-size: 12px;
+  }
+  #study .courseBar:first-child strong {
+    flex-basis: 100%;
+  }
+  #study .courseBar:first-child {
+    padding-block: 8px;
+  }
+  .holdClock {
+    margin-left: 0;
+  }
+  #study .courseBar.stops {
+    gap: 4px;
+  }
+  .stops button {
+    font-size: 12px;
+    padding: 4px;
+  }
+}

@@ -1,0 +1,638 @@
+@media screen {
+  #plot.playing #hud .coords {
+    display: none;
+  }
+  .utilTag .kitIcon {
+    width: 15px;
+    height: 15px;
+  }
+  #flashFeed {
+    width: auto;
+    height: auto;
+    display: block;
+    padding: 5px 10px;
+    font-size: 14px;
+    background: #242b35;
+    border: 1px solid #424e5e;
+    border-radius: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #flashFeed[hidden] {
+    display: none;
+  }
+  #flashFeed span {
+    font: 12px var(--mono);
+    color: var(--muted);
+    margin-right: 5px;
+  }
+  #flashFeed:hover {
+    border-color: white;
+  }
+  #flashFeed svg {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    vertical-align: middle;
+    margin: 0 4px;
+    color: #fff;
+  }
+  .controls:has(#flashFeed:not([hidden])) .legend {
+    display: none;
+  }
+  .nameLine .flashTime:empty {
+    display: none;
+  }
+  .person .flashTime {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #141b22;
+    background: white;
+    font: 700 13px/17px var(--mono);
+    border-radius: 3px;
+    padding-inline: 3px;
+  }
+  .person .flashTime svg {
+    width: 14px;
+    height: 14px;
+  }
+  .person.flashed {
+    background: linear-gradient(90deg, #ffffff29 var(--remaining), #ffffff07 var(--remaining));
+    box-shadow: inset 3px 0 #fff;
+  }
+  .person.flashed.on {
+    box-shadow: inset 3px 0 var(--lime);
+  }
+  .person.critical .bar div {
+    background: #ff6e6c;
+  }
+  .person.critical .nameLine b {
+    color: #ff8585;
+  }
+  .person.out .num {
+    background: #626e7c;
+  }
+  .person.out .outKit {
+    font-size: 12px;
+  }
+  .bar {
+    height: 4px;
+  }
+  .person .inventory {
+    gap: 4px;
+  }
+  #roster .team {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  .person .carrying,
+  .person .inHand,
+  .utilitySlots,
+  .pocket,
+  .ghostGear,
+  .ghostGear > span,
+  .compareHead,
+  .mapKey,
+  .delta,
+  .ghostCard .status {
+    display: flex;
+    align-items: center;
+  }
+  .person .carrying {
+    gap: 6px;
+  }
+  .kitIcon {
+    width: calc(var(--ratio) * 18px);
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .person .inHand {
+    gap: 6px;
+    font:
+      650 13px/18px "Segoe UI",
+      sans-serif;
+  }
+  .inHand .kitIcon {
+    width: calc(var(--ratio) * 20px);
+    height: 20px;
+  }
+  .person .reserve {
+    opacity: 0.82;
+    color: #a4b3c6;
+  }
+  .reserve .kitIcon {
+    width: calc(var(--ratio) * 15px);
+    height: 15px;
+  }
+  .utilitySlots {
+    gap: 3px;
+    flex: none;
+  }
+  .pocket {
+    position: relative;
+    justify-content: center;
+    height: 21px;
+    min-width: 21px;
+    color: #363f4a;
+    border-radius: 4px;
+  }
+  .pocket.charged {
+    color: var(--tint);
+  }
+  .pocket.inUse {
+    background: color-mix(in srgb, var(--tint) 15%, transparent);
+    box-shadow: inset 0 -2px var(--tint);
+  }
+  .pocket b {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    border-radius: 3px;
+    font: 800 11px/12px var(--mono);
+    background: #14181e;
+    padding: 0 1px;
+  }
+  .blind {
+    --c: #fff;
+  }
+  #marks button.blind {
+    background: #fff;
+    top: 12px;
+    width: 8px;
+    height: 9px;
+    clip-path: polygon(50% 0, 64% 34%, 99% 50%, 64% 66%, 50% 100%, 36% 66%, 0 50%, 36% 34%);
+  }
+  .event.blind b {
+    color: white;
+  }
+  .legend .blind:before {
+    transform: rotate(45deg);
+  }
+  #boards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(285px, 23vw, 360px);
+    align-items: start;
+    gap: 12px;
+  }
+  .compareStage {
+    min-width: 0;
+    position: sticky;
+    top: 6px;
+  }
+  .compareHead {
+    gap: 6px;
+    justify-content: space-between;
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  .compareHead strong {
+    color: #dce6f2;
+    font-size: 14px;
+  }
+  #ghostPlot {
+    height: clamp(340px, calc(100dvh - 386px), 685px);
+    position: relative;
+    background: radial-gradient(#202931, #0d1217);
+  }
+  #overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .mapKey {
+    padding: 10px 13px;
+    gap: 13px;
+    color: #a3b4c6;
+    font-size: 13px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+  }
+  .mapKey .baseRound {
+    color: #fff;
+  }
+  .mapKey label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    cursor: pointer;
+  }
+  .mapKey input {
+    accent-color: var(--lime);
+  }
+  .dotT,
+  .dotCT {
+    font: 700 14px var(--mono);
+  }
+  .dotT {
+    color: var(--t);
+  }
+  .dotCT {
+    color: var(--ct);
+  }
+  .dotT:before,
+  .dotCT:before {
+    content: "";
+    display: inline-block;
+    background: currentColor;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+  }
+  #ghostList {
+    display: grid;
+    gap: 10px;
+    max-height: calc(clamp(340px, calc(100dvh - 386px), 685px) + 98px);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #445260 transparent;
+    min-width: 0;
+  }
+  .ghostCard {
+    border-left: 3px solid var(--clone);
+    padding: 10px 12px;
+    overflow: visible;
+  }
+  .ghostCard.reference {
+    background: linear-gradient(105deg, color-mix(in srgb, var(--clone) 7%, var(--panel)), var(--panel));
+  }
+  .ghostCard .boardTitle {
+    padding: 0;
+  }
+  .ghostCard select {
+    background: transparent;
+    border: 0;
+    padding-left: 0;
+    font-size: 14px;
+    min-width: 0;
+  }
+  .ghostCard option {
+    background: #1a2029;
+  }
+  .dropGhost {
+    font-size: 20px;
+    width: 20px;
+    color: #9aa7b6;
+  }
+  .swatch {
+    border-radius: 50%;
+    background: var(--clone);
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    color: #10151a !important;
+    font-weight: 800;
+    flex: none;
+  }
+  .swatch:hover,
+  .reference .swatch {
+    outline: 1px solid var(--clone);
+    outline-offset: 2px;
+  }
+  .ghostCard .status {
+    font: 600 15px/22px var(--mono);
+    color: var(--clone);
+    margin: 7px 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .ghostGear {
+    gap: 6px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .ghostGear > span {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .ghostPath {
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+  .ghostCard .lineEvidence {
+    font-size: 13px;
+  }
+  .ghostCard .chip {
+    font-size: 13px;
+    padding: 4px 6px;
+  }
+  .ghostCard details {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 8px 0 0;
+    border-radius: 0;
+  }
+  .ghostCard summary {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 8px 0 0;
+  }
+  .ghostMore {
+    padding: 7px 0 2px;
+  }
+  .ghostMore p {
+    font-size: 13px;
+  }
+  .singleSample {
+    font-size: 14px;
+  }
+  #addGhost {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed #697a8d;
+    color: #d3e1ed;
+  }
+  #ghostList .moreGhost {
+    font-size: 13px;
+    color: var(--lime);
+    border-style: dashed;
+  }
+  #insight .insight {
+    background: #14181e;
+    border: 1px solid var(--line);
+  }
+  #insight .insight > span {
+    color: var(--muted);
+  }
+  .delta {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr auto minmax(170px, 1fr);
+    gap: 15px;
+    padding: 8px 0 0;
+  }
+  #insight .delta strong {
+    color: var(--clone);
+    margin: 0;
+  }
+  .delta > span:nth-child(3) {
+    color: #a4b2c2;
+    font-size: 13px;
+  }
+  #allLines .allRow {
+    grid-template-columns: 1.1fr 0.8fr 1.5fr 0.7fr 1fr 142px;
+  }
+  .libraryNav {
+    margin-bottom: 10px;
+  }
+  .libraryNav .segments button {
+    font-size: 15px;
+    padding: 7px 13px;
+  }
+  #examples h2 {
+    margin: 20px 0 12px;
+    font-size: 19px;
+  }
+  #meet {
+    min-width: 0;
+    max-width: 50%;
+    padding: 5px;
+    color: var(--lime);
+  }
+  .compareHead .segments {
+    flex-shrink: 0;
+  }
+  .exGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .studyTile {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    justify-content: flex-start;
+    white-space: normal;
+    gap: 10px;
+    padding: 16px;
+  }
+  .studyTile:hover {
+    border-color: #84b151;
+  }
+  .studyTile canvas {
+    display: block;
+    width: 100%;
+    height: clamp(170px, 26vh, 300px);
+    background: radial-gradient(#28323b, #0f141a);
+    border-radius: 8px;
+  }
+  .studyTile p {
+    font-size: 14px;
+    flex: 1;
+  }
+  .studyTile h3 {
+    font-size: 17px;
+  }
+  .studyTile .split {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .studyTile .split strong {
+    color: var(--lime);
+  }
+  .clipList {
+    display: grid;
+    gap: 9px;
+  }
+  .clipRow {
+    display: grid;
+    grid-template-columns: 85px 1fr 158px auto 98px;
+    gap: 16px;
+    padding: 14px 18px;
+    align-items: center;
+  }
+  .clipRow h3 {
+    font-size: 16px;
+  }
+  .clipRow p,
+  .clipRow span {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .clipRow > div:first-child b {
+    font: 700 19px var(--mono);
+    color: var(--lime);
+  }
+}
+@media screen and (max-width: 1350px) {
+  .person .inHand {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .person .reserve .kitIcon {
+    width: calc(var(--ratio) * 13px);
+    height: 13px;
+  }
+  .person .inHand {
+    flex-shrink: 0;
+  }
+  .person .carrying {
+    gap: 3px;
+  }
+  .pocket,
+  .pocket .kitIcon {
+    min-width: 17px;
+    width: 17px;
+  }
+  .utilitySlots {
+    gap: 2px;
+  }
+  .ghostCard {
+    padding: 9px;
+  }
+  .ghostCard .boardTitle select {
+    font-size: 13px;
+  }
+  .delta {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+  }
+  .delta > span:nth-child(3) {
+    display: none;
+  }
+  .openDesk {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .mapKey {
+    font-size: 12px;
+    gap: 6px;
+  }
+}
+@media screen and (max-height: 810px) {
+  .person .inventory {
+    height: 18px;
+    min-height: 18px;
+  }
+  .person .kitIcon {
+    height: 16px;
+    width: calc(var(--ratio) * 16px);
+  }
+  .person .bar {
+    height: 3px;
+  }
+  .pocket {
+    height: 17px;
+  }
+}
+@media screen and (max-width: 1060px) {
+  #boards {
+    grid-template-columns: minmax(0, 1fr) 264px;
+  }
+  .openDesk {
+    grid-template-columns: 204px minmax(0, 1fr);
+  }
+  .compareHead {
+    padding: 9px;
+  }
+  .compareHead .segments button {
+    padding-inline: 7px;
+  }
+  .allRow .row {
+    flex-wrap: wrap;
+  }
+  .ghostCard .kitList .effect {
+    display: none;
+  }
+  .clipRow {
+    grid-template-columns: 70px 1fr auto auto;
+    gap: 10px;
+  }
+  .clipRow > div:nth-child(3) {
+    display: none;
+  }
+}
+@media screen and (max-width: 1190px) {
+  .exGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media screen and (max-width: 980px) {
+  #allLines .allRow {
+    grid-template-columns: 1fr 0.7fr 1fr 0.6fr 1fr 90px;
+  }
+}
+@media screen and (max-width: 720px) {
+  .openTop h1 {
+    white-space: nowrap;
+  }
+  .person .reserve {
+    display: none;
+  }
+  #flashFeed {
+    display: none;
+  }
+  .person .inventory {
+    margin-top: 5px;
+    height: auto;
+  }
+  .pocket .kitIcon {
+    width: 14px;
+    height: 14px;
+  }
+  .pocket {
+    width: 15px;
+    min-width: 15px;
+    height: 18px;
+  }
+  .person .inHand {
+    font-size: 11px;
+    gap: 2px;
+  }
+  .person .inHand .kitIcon {
+    height: 14px;
+    width: calc(var(--ratio) * 14px);
+  }
+  .person .flashTime {
+    font-size: 11px;
+  }
+  .person .flashTime .kitIcon {
+    display: none;
+  }
+  #boards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compareStage {
+    position: static;
+  }
+  #ghostPlot {
+    height: clamp(280px, 88vw, 440px);
+  }
+  #ghostList {
+    max-height: none;
+  }
+  .delta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 12px;
+  }
+  #allLines .allRow {
+    grid-template-columns: 1fr 1fr;
+  }
+  .exGrid {
+    grid-template-columns: 1fr;
+  }
+  .clipRow {
+    grid-template-columns: auto 1fr;
+    gap: 9px;
+    padding: 12px;
+  }
+  .clipRow h3 {
+    font-size: 15px;
+  }
+  #examples p {
+    font-size: 13px;
+  }
+  .libraryNav .segments button {
+    padding: 7px 9px;
+    font-size: 14px;
+  }
+}

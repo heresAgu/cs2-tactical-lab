@@ -1,0 +1,464 @@
+@media screen {
+  #midgame {
+    padding: 18px clamp(14px, 2vw, 40px) 36px;
+    max-width: 1760px;
+    margin: auto;
+  }
+  #midgame .courseTop {
+    flex-wrap: wrap;
+  }
+  #midgame .quality {
+    margin-left: auto;
+  }
+  #midgame .courseTop :is(.segments, .chip) {
+    margin-left: 0;
+  }
+  #midgame .families small {
+    font: 700 13px var(--mono);
+  }
+  #midgame .families .CT {
+    color: var(--ct);
+  }
+  #midgame .families .T {
+    color: var(--t);
+  }
+  #midgame .courseGrid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(485px, 1fr);
+  }
+  #midgame .scene {
+    height: clamp(335px, calc(100dvh - 410px), 780px);
+  }
+  #midgame .courseSide {
+    gap: 10px;
+  }
+  #midgame .summaryBox p {
+    font-size: 15px;
+    margin-bottom: 0;
+  }
+  #midgame .summaryBox .split > span {
+    font-size: 14px;
+    color: #c3d4df;
+  }
+  #midgame .mChapters {
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  #midgame .switches {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    min-height: 38px;
+    padding-top: 3px;
+  }
+  #midgame .chip.on,
+  .mPeople button.on {
+    color: var(--lime);
+    background: #203020;
+  }
+  #midgame .coursePlayer > span {
+    color: var(--muted);
+    font: 14px var(--mono);
+  }
+  #midgame .coursePlayer select {
+    padding: 4px 6px;
+  }
+  #midgame .courseFilters span {
+    color: var(--muted);
+  }
+  .mCard,
+  .mSingle {
+    padding: 13px 15px;
+    display: grid;
+    min-width: 0;
+    gap: 10px;
+  }
+  .mCard .split,
+  .mSingle .split {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mCard .split > strong {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    color: var(--mark);
+  }
+  .mCard .split i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--mark);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark) 20%, transparent);
+  }
+  .mCard small {
+    color: #aabac8;
+    font-size: 13px;
+  }
+  .mCard .chip {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+  .mFlow {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 15px;
+    color: #b1c3d7;
+  }
+  .mFlow strong {
+    color: var(--text);
+  }
+  .mFlow b {
+    color: var(--mark);
+  }
+  .mFlow span {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  .mPeople {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .mPeople button {
+    display: block;
+    min-width: 0;
+    color: #d6dde8;
+    background: #1c222a;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    line-height: 1.6;
+    padding: 5px 1px;
+  }
+  .mPeople button:is(.on, :hover) {
+    background: color-mix(in srgb, var(--mark) 8%, #161c23);
+    border-color: color-mix(in srgb, var(--mark) 65%, #161c23);
+    color: var(--mark);
+  }
+  .mPeople button b,
+  .mPeople button span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mPeople button span {
+    font-size: 13px;
+    color: #b6c6d5;
+  }
+  .mPeople .on span {
+    color: var(--mark);
+  }
+  .mOut:not(.on) {
+    opacity: 0.56;
+  }
+  .mSingle p {
+    font-size: 15px;
+    color: #c8d3df;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .mSingle h3 {
+    margin: 4px 0 0;
+  }
+  .mSingle .split strong {
+    font-size: 16px;
+  }
+  .mEvents {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .mEvents .chip {
+    white-space: normal;
+  }
+  .mEvents b {
+    color: var(--lime);
+    font: 700 13px var(--mono);
+  }
+  .mRoster {
+    display: grid;
+    gap: 6px;
+  }
+  .mRoster button {
+    display: flex;
+    gap: 8px;
+    justify-content: start;
+    flex-wrap: wrap;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #1a2028;
+    padding: 11px 10px;
+    min-height: 52px;
+  }
+  .mRoster button.on {
+    border-color: #72984b;
+    background: #1b271e;
+  }
+  .mRoster strong {
+    min-width: 72px;
+    text-align: left;
+    font-size: 15px;
+  }
+  .mNow {
+    color: #afc2d6;
+  }
+  .mHeld {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-left: auto;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .mHeld > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 5px;
+  }
+  .mHeld .kitIcon {
+    height: 16px;
+  }
+  .mCatalog {
+    margin: 10px 0 13px;
+  }
+  .mFilters,
+  .mRail {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-color: #526476 transparent;
+    scrollbar-width: thin;
+    padding-bottom: 5px;
+  }
+  .mChoice {
+    display: grid;
+    gap: 3px;
+    justify-content: start;
+    text-align: left;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: var(--panel);
+  }
+  .mChoice span {
+    color: #adc0d5;
+    font-size: 13px;
+  }
+  .mChoice.on {
+    color: var(--lime);
+    background: #1b271e;
+    border-color: #688948;
+  }
+  #midgame .noPair {
+    padding: 24px;
+  }
+  .routeCard .tools {
+    flex-wrap: wrap;
+  }
+}
+@media screen and (max-width: 1180px) {
+  #midgame .courseGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(415px, 42%);
+  }
+  #midgame .courseBar {
+    padding-inline: 10px;
+  }
+  #midgame .mChapters .chip {
+    padding: 5px;
+    font-size: 13px;
+  }
+  #midgame .switches span {
+    display: none;
+  }
+  .mCard {
+    padding: 11px;
+    gap: 8px;
+  }
+  .mPeople b {
+    font-size: 13px;
+  }
+}
+@media screen and (max-width: 980px) {
+  #midgame .courseGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #midgame .scene {
+    height: min(71vw, 480px);
+  }
+  #midgame .courseMap {
+    position: static;
+  }
+  header nav {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  header nav button {
+    flex-shrink: 0;
+  }
+}
+@media screen and (max-width: 720px) {
+  #midgame {
+    padding: 12px 10px 30px;
+  }
+  #midgame .courseTop .quality {
+    margin-left: 0;
+    font-size: 13px;
+  }
+  #midgame .courseTop h1 {
+    margin-right: auto;
+  }
+  #midgame .families {
+    gap: 15px;
+  }
+  #midgame .mChapters {
+    gap: 4px;
+  }
+  #midgame .courseBar {
+    flex-wrap: wrap;
+  }
+  #midgame .coursePlayer {
+    gap: 5px;
+    padding: 9px 8px;
+  }
+  #midgame .coursePlayer b {
+    min-width: 52px;
+    font-size: 13px;
+  }
+  #midgame .summaryBox .split {
+    flex-wrap: wrap;
+  }
+  #midgame .summaryBox h2 {
+    font-size: 16px;
+  }
+  #midgame .courseFilters select {
+    max-width: 100%;
+  }
+  .mCard .split > strong {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .mPeople b {
+    font-size: 12px;
+  }
+  .mPeople {
+    gap: 3px;
+  }
+  .mPeople button span {
+    font-size: 12px;
+  }
+  .mCard .chip {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .mSingle .mRoster button {
+    padding: 6px;
+    gap: 6px;
+  }
+  .mFlow {
+    font-size: 14px;
+  }
+  .mHeld {
+    width: 100%;
+    padding-left: 30px;
+  }
+}
+@media print {
+  #midgame {
+    display: none !important;
+  }
+}
+
+@media screen {
+  .mKey {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    color: #bfccda;
+    font-size: 13px;
+  }
+  .mKey b {
+    color: var(--text);
+    font-size: 14px;
+    margin-right: auto;
+  }
+  .mKey span:before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-radius: 2px;
+    background: #6a7786;
+  }
+  .mKey span:nth-of-type(1):before {
+    background: #ffb56a;
+  }
+  .mKey span:nth-of-type(2):before {
+    background: #b6e777;
+  }
+  .mKey span:nth-of-type(3):before {
+    background: #64c8fb;
+  }
+  .mKey span:nth-of-type(5):before {
+    background: #262c36;
+    border: 1px solid #596270;
+  }
+  .mRow {
+    min-width: 0;
+  }
+  .mRoster .mRow button {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    min-height: 42px;
+    padding: 6px 8px;
+  }
+  .mTrack {
+    display: block;
+    width: 100%;
+    margin: 0;
+    height: 10px;
+    appearance: none;
+    border-radius: 0 0 3px 3px;
+  }
+  .mTrack::-webkit-slider-thumb {
+    appearance: none;
+    height: 16px;
+    width: 4px;
+    background: white;
+    border-radius: 1px;
+    box-shadow: 0 0 0 1px #151c24;
+  }
+  .mTrack::-moz-range-thumb {
+    height: 16px;
+    width: 4px;
+    border: 0;
+    background: white;
+    border-radius: 1px;
+  }
+  .mRoster .mRow button.mOut:not(.on) {
+    opacity: 0.8;
+  }
+  #midgame .mCatalog + .courseGrid .scene {
+    height: clamp(320px, calc(100dvh - 504px), 720px);
+  }
+  .mRail .mChoice {
+    flex-shrink: 0;
+  }
+}
+@media screen and (max-width: 980px) {
+  #midgame .mCatalog + .courseGrid .scene {
+    height: min(71vw, 480px);
+  }
+}
+@media screen and (max-width: 720px) {
+  .mTrack {
+    height: 16px;
+  }
+  .mKey {
+    gap: 6px;
+  }
+}

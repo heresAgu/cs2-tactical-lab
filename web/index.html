@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>CS2 Tactical Lab · 战术课</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="study.css" />
+    <link rel="stylesheet" href="broadcast.css" />
+    <link rel="stylesheet" href="course.css" />
+    <link rel="stylesheet" href="midgame.css" />
+    <link rel="stylesheet" href="learn.css" />
+    <link rel="stylesheet" href="sync.css" />
+    <link rel="stylesheet" href="mid-picker.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="currentColor">
+          <path
+            d="M2 8 18 1l16 7-5 4-11-5-11 5ZM3 14l12 5v14L3 27v-6l6 3v-2l-6-3Zm30 0-12 5v14l12-6v-6l-6 3v-2l6-3Z"
+          /></svg
+        ><b>TACTICAL <i>LAB</i></b
+        ><sup>CS2</sup>
+      </div>
+      <nav aria-label="学习与复盘">
+        <button data-page="learn" title="按 T 进攻 / CT 防守学习职业回合套路"><i data-icon="study"></i>战术课</button>
+        <button data-page="openings" title="同一开局点位的多局走法叠加对比"><i data-icon="map"></i>位置默认</button>
+        <button data-page="review" class="on" title="自由查看 12 场 259 回合与自动阶段拆解"><i data-icon="view"></i>回合复盘</button>
+        <button id="morePages" aria-expanded="false" aria-controls="extraPages">更多 ▾</button>
+      </nav>
+      <div id="extraPages" hidden>
+        <button data-page="midgame"><i data-icon="branch"></i><span><b>中期对照</b><small>同开局不同中期转点对比</small></span></button>
+        <button data-page="library"><i data-icon="stack"></i><span><b>战术样本库</b><small>跨场五人拆解与打印战术纸</small></span></button>
+        <button data-page="cases"><i data-icon="search"></i><span><b>残局检索</b><small>低接触残局与回防候选</small></span></button>
+        <button data-page="practice"><i data-icon="study"></i><span><b>决策练习</b><small>单人视角盲测 3 秒推演</small></span></button>
+      </div>
+      <div class="grow"></div>
+      <span class="offline"><b></b> 本地离线</span>
+      <button id="source" class="border"><i data-icon="db"></i>数据来源</button>
+    </header>
+    <main id="learn" hidden></main>
+    <main id="review">
+      <div id="matchBar">
+        <div id="match"></div>
+        <div class="grow rounds" id="rounds"></div>
+        <button data-action="allocation" class="border" id="allocation">开局分配</button>
+        <button id="sheet" class="border"><i data-icon="print"></i>战术纸</button>
+      </div>
+      <div class="desk">
+        <aside id="roster" class="panel"></aside>
+        <section id="stage" class="panel">
+          <div class="toolbar">
+            <div class="mapName"><i data-icon="map"></i> MIRAGE <span>荒漠迷城</span></div>
+            <select
+              id="ray"
+              aria-label="视角射线模式"
+              title="静态射线估算游戏场景交点，忽略烟雾、玩家与动态物件。方向线只表示水平朝向。"
+            >
+              <option value="mesh">静态射线</option>
+              <option value="direction">方向线</option>
+              <option value="off">隐藏射线</option>
+            </select>
+            <div class="segments" id="sides">
+              <button data-side="all" class="on">全局</button><button data-side="T">仅 T</button
+              ><button data-side="CT">仅 CT</button>
+            </div>
+          </div>
+          <div id="plot">
+            <canvas id="map" aria-label="Mirage 回放雷达，点选选手或拖动放大后的地图"></canvas>
+            <div id="zoom">
+              <button data-zoom="1" title="放大">+</button><button data-zoom="-1" title="缩小">−</button
+              ><button data-zoom="0" title="复位"><i data-icon="fit"></i></button>
+            </div>
+            <div id="live"></div>
+            <button id="clip" title="停止片段循环" hidden></button>
+            <div id="hud"></div>
+          </div>
+          <div class="layers">
+            <button data-layer="route" class="on">走位</button
+            ><button data-layer="utility" class="on">道具</button
+            ><button data-layer="kill" class="on">击杀</button
+            ><button data-layer="name" class="on" title="密集时自动精简，悬停可看">人名</button>
+            <button data-layer="held" class="on" title="关键事件前显示当帧手持，选中选手后常显">
+              手持
+            </button>
+            <button data-layer="callouts" title="展开中文报点图">报点</button>
+            <div class="grow"></div>
+            <button id="follow" title="隐藏其他队友，保留对方与双方道具">隐队友</button
+            ><button id="reset" title="清除选中并还原地图"><i data-icon="reset"></i></button>
+          </div>
+        </section>
+        <aside id="inspector" class="panel">
+          <div id="overview"></div>
+          <div id="tabs">
+            <button data-tab="phase" class="on">阶段拆解</button
+            ><button data-tab="guide">位置要点</button><button data-tab="cards">五人任务</button
+            ><button data-tab="events">事件流</button>
+          </div>
+          <div id="detail"></div>
+        </aside>
+      </div>
+      <section id="player" class="panel">
+        <div class="controls">
+          <button id="home" title="回到开局"><i data-icon="home"></i></button>
+          <button id="prev" title="上一采样帧 ←"><i data-icon="prev"></i></button>
+          <button id="play" title="播放 / 暂停 空格"></button>
+          <button id="next" title="下一采样帧 →"><i data-icon="next"></i></button>
+          <div class="clock"><b id="now"></b><span id="end"></span></div>
+          <select id="speed" aria-label="播放速度">
+            <option>0.25×</option>
+            <option>0.5×</option>
+            <option selected>1×</option>
+            <option>2×</option>
+            <option>4×</option>
+            <option>8×</option>
+          </select>
+          <span id="tick"></span>
+          <div class="grow"></div>
+          <button id="flashFeed" hidden></button>
+          <div class="legend">
+            <span class="util">投掷</span><span class="blind">致盲</span><span class="kill">击杀</span
+            ><span class="plant">下包 / 拆包</span>
+          </div>
+        </div>
+        <div id="rail">
+          <div id="ruler"></div>
+          <div id="loopRange" hidden></div>
+          <div id="marks"></div>
+          <div id="line"></div>
+          <input type="range" id="seek" step="1" aria-label="回合时间轴" />
+        </div>
+      </section>
+    </main>
+    <main id="openings" hidden></main>
+    <main id="midgame" hidden></main>
+    <main id="library" hidden></main>
+    <main id="cases" hidden></main>
+    <main id="practice" hidden></main>
+    <dialog id="modal">
+      <div id="content"></div>
+      <button id="close" title="关闭">×</button>
+    </dialog>
+    <div id="paper"></div>
+    <script src="match.js"></script>
+    <script>
+      window.SERIES = [window.MATCH];
+    </script>
+    <script src="match-2394983.js"></script>
+    <script src="match-2394978.js"></script>
+    <script src="match-2394972.js"></script>
+    <script src="match-2394991.js"></script>
+    <script src="match-2395001.js"></script>
+    <script src="match-2395002.js"></script>
+    <script src="match-2394979.js"></script>
+    <script src="match-2393239.js"></script>
+    <script src="match-2393238.js"></script>
+    <script src="match-2393236.js"></script>
+    <script src="match-2393240.js"></script>
+    <script src="clock.js"></script>
+    <script src="field.js"></script>
+    <script src="equipment.js"></script>
+    <script src="kit.js"></script>
+    <script src="hud.js"></script>
+    <script src="radar.js"></script>
+    <script src="review.js"></script>
+    <script src="practice.js"></script>
+    <script src="openings.js"></script>
+    <script src="mid-analysis.js"></script>
+    <script src="midgame.js"></script>
+    <script src="examples.js"></script>
+    <script src="mid-routes.js"></script>
+    <script src="tactics.js"></script>
+    <script src="ct-routes.js"></script>
+    <script src="mid-lessons.js"></script>
+    <script src="ct-lessons.js"></script>
+    <script src="lessons.js"></script>
+    <script src="coordination.js"></script>
+    <script src="sync.js"></script>
+    <script src="mid-picker.js"></script>
+    <script src="ct-picker.js"></script>
+    <script src="learn.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

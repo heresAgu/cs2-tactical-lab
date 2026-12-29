@@ -1,0 +1,174 @@
+[
+  {
+    "id": 2394983,
+    "date": "2026-06-13",
+    "mapNo": 1,
+    "teams": [
+      "Vitality",
+      "MOUZ"
+    ],
+    "score": [
+      13,
+      9
+    ],
+    "sha": "b125077bb02e251fcc31a8fefa459bdbf4c5a674ef560fac6e9ea4df4be3e1f4",
+    "file": "iem_cologne_major_2026/2394983-vitality-vs-mouz-iem-cologne-major/vitality-vs-mouz-m1-mirage.dem"
+  },
+  {
+    "id": 2394978,
+    "date": "2026-06-12",
+    "mapNo": 2,
+    "teams": [
+      "Vitality",
+      "9z"
+    ],
+    "score": [
+      9,
+      13
+    ],
+    "sha": "3b820c246afc4aeacafe912aed446745786111ca19e9cee2a0eebf91c9ee2566",
+    "file": "iem_cologne_major_2026/2394978-vitality-vs-9z-iem-cologne-major/vitality-vs-9z-m2-mirage.dem"
+  },
+  {
+    "id": 2394972,
+    "date": "2026-06-12",
+    "mapNo": 1,
+    "teams": [
+      "The MongolZ",
+      "B8"
+    ],
+    "score": [
+      16,
+      14
+    ],
+    "sha": "c5462954a46273066ab565d2c05f75f86373e43dee74934386909c94aa10d859",
+    "file": "iem_cologne_major_2026/2394972-the-mongolz-vs-b8-iem-cologne-major/the-mongolz-vs-b8-m1-mirage.dem"
+  },
+  {
+    "id": 2394991,
+    "date": "2026-06-14",
+    "mapNo": 2,
+    "teams": [
+      "NAVI",
+      "Falcons"
+    ],
+    "score": [
+      13,
+      7
+    ],
+    "sha": "585dc788768f6100b762e4560a88ee517ded5f0939945b549934f1dfd16aa732",
+    "file": "iem_cologne_major_2026/2394991-natus-vincere-vs-falcons-iem-cologne-major/natus-vincere-vs-falcons-m2-mirage.dem"
+  },
+  {
+    "id": 2395001,
+    "date": "2026-06-20",
+    "mapNo": 2,
+    "teams": [
+      "Spirit",
+      "Falcons"
+    ],
+    "score": [
+      13,
+      8
+    ],
+    "sha": "016036e5b8c3b9229d9e09adfeeef958fd911d6e1bad54c006fa757beeda023a",
+    "file": "iem_cologne_major_2026/2395001-spirit-vs-falcons-iem-cologne-major/spirit-vs-falcons-m2-mirage.dem",
+    "event": "cologne"
+  },
+  {
+    "id": 2395002,
+    "date": "2026-06-21",
+    "mapNo": 1,
+    "teams": [
+      "FURIA",
+      "Falcons"
+    ],
+    "score": [
+      8,
+      13
+    ],
+    "sha": "04f26f0f092f24fd13e7939dc56e72a3783a61872500b97b09810ed5a2363697",
+    "file": "iem_cologne_major_2026/2395002-furia-vs-falcons-iem-cologne-major/furia-vs-falcons-m1-mirage.dem",
+    "event": "cologne"
+  },
+  {
+    "id": 2394979,
+    "date": "2026-06-13",
+    "mapNo": 3,
+    "teams": [
+      "NAVI",
+      "The MongolZ"
+    ],
+    "score": [
+      13,
+      6
+    ],
+    "sha": "5d30f5c0e9f01373a85417a4cb69c0ba47256167c61cbec683d1da4de47979c4",
+    "file": "iem_cologne_major_2026/2394979-natus-vincere-vs-the-mongolz-iem-cologne-major/natus-vincere-vs-the-mongolz-m3-mirage.dem",
+    "event": "cologne"
+  },
+  {
+    "id": 2393239,
+    "date": "2026-04-15",
+    "mapNo": 2,
+    "teams": [
+      "NAVI",
+      "Aurora"
+    ],
+    "score": [
+      11,
+      13
+    ],
+    "sha": "c7e637b64762223570025b224f3e2e4266c2fd54f72ac7099be652700ec79dfb",
+    "file": "demos/shard-europe-5457b143/2393239/natus-vincere-vs-aurora-m2-mirage.dem",
+    "event": "rio"
+  },
+  {
+    "id": 2393238,
+    "date": "2026-04-15",
+    "mapNo": 1,
+    "teams": [
+      "FURIA",
+      "MOUZ"
+    ],
+    "score": [
+      13,
+      5
+    ],
+    "sha": "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705",
+    "file": "demos/shard-europe-89712e19/2393238/furia-vs-mouz-m1-mirage.dem",
+    "event": "rio"
+  },
+  {
+    "id": 2393236,
+    "date": "2026-04-15",
+    "mapNo": 1,
+    "teams": [
+      "Vitality",
+      "Falcons"
+    ],
+    "score": [
+      10,
+      13
+    ],
+    "sha": "48b723bfccb58e469a2d5cb7940fe6d6fb1125e3d59f7bf182f15e3d47940388",
+    "file": "demos/shard-europe-5457b143/2393236/vitality-vs-falcons-m1-mirage.dem",
+    "event": "rio"
+  },
+  {
+    "id": 2393240,
+    "date": "2026-04-17",
+    "mapNo": 2,
+    "teams": [
+      "Spirit",
+      "MOUZ"
+    ],
+    "score": [
+      13,
+      8
+    ],
+    "sha": "7e37b7b21bda9371770f6c2d14c7bbf4410122789a9aa35f7d29674aaf3d7b44",
+    "file": "demos/shard-europe-6ac92abd/2393240/spirit-vs-mouz-m2-mirage.dem",
+    "event": "rio"
+  }
+]
